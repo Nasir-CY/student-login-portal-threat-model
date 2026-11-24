@@ -1,0 +1,1816 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Student Login Portal Threat Model",
+    "owner": "Nasir Olayinka",
+    "description": "Assignment 03 DFD for registration, login and profile viewing",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Student Login Portal DFD",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 20,
+              "y": 200
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Student (Browser)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "49921cc8-b691-4ad3-aa13-3f61350e19ab"
+                },
+                {
+                  "group": "right",
+                  "id": "5eeb3642-032b-438b-aec0-4ea56dd93b5a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e1f6ce2f-fe34-4d3f-910f-c34eb3b6c4f8"
+                },
+                {
+                  "group": "left",
+                  "id": "d7408968-f1eb-43bd-b78d-fc9a4ecdbf5b"
+                }
+              ]
+            },
+            "id": "5ae8a044-8911-4efd-b0b2-41f41ac6e8c8",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Student (Browser)",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "0fdf768f-e0e6-40dc-9b64-342cc4364531",
+                  "title": "R-001-Impersonation of a student through stolen or guessed credentials",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Spoofing",
+                  "description": "Impersonation of a student through stolen or guessed credentials.\nThe Student (Browser) is outside the school’s control, so the portal cannot tell a real student from an attacker who presents a valid student’s identity. An attacker can obtain a student’s email and password through phishing, a fake login page, password reuse from other breaches, credential stuffing or brute-force guessing, or by stealing a session cookie from an unprotected device. The attacker then signs in as that student and views their academic profile.",
+                  "mitigation": "Multi-factor authentication (email or authenticator code)\nRate limiting, account lockout and CAPTCHA after repeated failed logins\nScreening new passwords against breached and common password lists\nSecure session cookies (HttpOnly, Secure, SameSite) with timeouts\nGeneric login error messages, plus alerts on unusual sign-ins",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": "9.8"
+                },
+                {
+                  "id": "ea3860f0-22e8-4157-ac45-93192faeb453",
+                  "title": "R-002 :Student denies registering, signing in or viewing a profile, and no audit trail exists",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "A student or attacker using their account can deny registering, signing in or viewing a profile, and the school has no audit trail to prove otherwise",
+                  "mitigation": "Log every registration, successful and failed login, logout and profile access, with a timestamp, account ID, source IP address, user agent and session ID\nSend a confirmation email after registration and on sign-in from a new device, so the student has a second record of the event\nKeep logs in a separate, append-only or centralised store that the web application cannot modify or delete\nSynchronise server clocks so events from different systems can be correlated\nDefine a retention period for logs and monitor them for unusual activity",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": "4.3"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 5,
+                "repudiation": 5
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 440,
+              "y": 180
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Student Login"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f11a96d2-2e90-4ea8-b479-840b624d9906"
+                },
+                {
+                  "group": "right",
+                  "id": "3017dc5d-e5d0-4f5f-b8d0-c1b564514204"
+                },
+                {
+                  "group": "bottom",
+                  "id": "08a82e5e-bf8a-491e-9e12-8d9e610d7a1f"
+                },
+                {
+                  "group": "left",
+                  "id": "096a893d-93f3-4f22-93b6-7241f5bbca7c"
+                }
+              ]
+            },
+            "id": "d497fef9-acee-4502-b00a-b1eeced4e0a5",
+            "data": {
+              "type": "tm.Process",
+              "name": "Student Login",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "ba7965a6-a273-4f25-9330-148f0b4a44fa",
+                  "title": "R-037-Attacker signs in as a student by guessing or replaying credentials",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Spoofing",
+                  "description": "The Login process decides whether a person is who they claim to be, using only an email and password. With no limit on attempts, an attacker can run credential stuffing (breached email and password pairs), password spraying or brute force against the public login page. A correct guess produces a valid session, so the attacker is treated as that student.",
+                  "mitigation": "Rate-limit attempts per account and per IP, and add a CAPTCHA after repeated failures\nOffer MFA (authenticator or email code), at least for new devices\nScreen new passwords against breached-password lists\nAlert on bursts of failed logins and on logins from new locations",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 40,
+                  "score": "9.8"
+                },
+                {
+                  "id": "2b6efad7-06a5-43f2-9449-6addf7d820ae",
+                  "title": "R-038-SQL injection in the login fields bypasses the credential check",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "Login builds a database lookup from the email and password the user typed. If that input goes into the SQL unescaped, an attacker can alter the query (for example ' OR '1'='1) so it returns a record or skips the password check. They can also read or change other rows, including password hashes.\n",
+                  "mitigation": "Parameterised queries only, never string-built SQL\nServer-side validation of email format and field length\nA read-only database account for Login, limited to the credential columns\nTreat unexpected results (several rows, malformed hash) as a failed login\nAlert on injection patterns in login requests",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 41,
+                  "score": "9.8"
+                },
+                {
+                  "id": "3256b48a-db09-4f5a-abcd-1e80212fa369",
+                  "title": "R-039-Login attempts not recorded, so account misuse cannot be traced",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "If the process does not log successes and failures with a timestamp, account, IP address and session, nobody can prove who signed in or when. A student could deny a login, and the school could not investigate a takeover. Logging can also fail silently, for example when the logging service is down, which leaves a gap exactly when an attack is in progress.",
+                  "mitigation": "Log every success and failure with time, account, source IP, user agent and session ID (never the password)\nLog even when the logging service is degraded, so an outage cannot hide failed attempts\nSend logs to a separate, append-only store that Login cannot edit\nSynchronise clocks and set a retention period",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 42,
+                  "score": "3.5"
+                },
+                {
+                  "id": "9ed1bedf-f376-457d-a085-ba280681d21c",
+                  "title": "R-040-Login responses reveal which student emails have accounts",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "If the login form returns different messages or timings for “email not found” and “wrong password”, an attacker can test lists of emails and learn which students are registered. That list feeds targeted phishing and credential stuffing. The process can also leak data through verbose errors, and through logs or crash dumps that capture the password.",
+                  "mitigation": "Return one generic message for any failed login, with similar response times\nKeep passwords and request bodies out of logs and error pages\nReturn generic errors with no stack traces\nRate-limit by IP so enumeration is slow",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 43,
+                  "score": "5.3"
+                },
+                {
+                  "id": "e0e8098a-db86-4877-8b3a-f0893db84361",
+                  "title": "R-041-Deliberate lockouts and login floods stop students from signing in",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Login is public and each attempt costs a database lookup and a deliberately slow password-hash check. A flood can exhaust CPU and database connections. A subtler attack targets the lockout rule itself: if an account locks after repeated failures, an attacker who knows student emails can fail logins on purpose and lock genuine students out indefinitely",
+                  "mitigation": "Use temporary lockouts that expire automatically, and send the student an unlock email\nLock by account and IP together, so one attacker cannot lock everyone\nLimit concurrent password-hash work and queue the excess\nUse a CDN, WAF or DDoS protection, and alert on spikes in failed logins\nKeep login resources separate from registration and profile viewing",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 44,
+                  "score": "7.5"
+                },
+                {
+                  "id": "0c729bd8-f3ee-49cc-bd6e-ad12a753224a",
+                  "title": "R-042-Session carries more privilege than the student’s account",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "After a successful login, the process decides what the session is allowed to do. If it trusts a client-controlled value, such as a role or user ID in a cookie or request field, a signed-in student can edit it and gain another user’s rights, or reach another student’s record. The process can also be given a database account with more rights than Login needs, so a flaw in it exposes more.",
+                  "mitigation": "Store role and user ID server-side in the session, never in a client-editable cookie or field\nSign and validate any token on every request\nIssue a new session ID at login to prevent fixation\nGive Login a read-only database account limited to the credential columns\nTest for access-control flaws, and alert on session-identity mismatches",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 45,
+                  "score": "8.8"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 3,
+                "tampering": 2,
+                "repudiation": 1,
+                "informationDisclosure": 2,
+                "denialOfService": 2,
+                "elevationOfPrivilege": 3
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 450,
+              "y": 60
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Student Registration"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f11a96d2-2e90-4ea8-b479-840b624d9906"
+                },
+                {
+                  "group": "right",
+                  "id": "3017dc5d-e5d0-4f5f-b8d0-c1b564514204"
+                },
+                {
+                  "group": "bottom",
+                  "id": "08a82e5e-bf8a-491e-9e12-8d9e610d7a1f"
+                },
+                {
+                  "group": "left",
+                  "id": "096a893d-93f3-4f22-93b6-7241f5bbca7c"
+                }
+              ]
+            },
+            "id": "262b74e5-1afd-4879-8b33-c133fb3ffdb9",
+            "data": {
+              "type": "tm.Process",
+              "name": "Student Registration",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "6907dadc-97bb-49fe-9e69-22bcf942b4fc",
+                  "title": "R-031-Account registered in someone else’s name",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "An attacker registers with a victim’s email or a fake identity because the process does not verify ownership, creating accounts in other people’s names",
+                  "mitigation": "Verify the email address with a single-use, time-limited link before the account is activated\nMatch registrations against the school’s student records where possible (for example an enrolment code)\nUse a CAPTCHA and rate limits against bulk fake accounts\nUse HTTPS with HSTS, and tell students the exact portal address to reduce phishing",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 34,
+                  "score": "8.8"
+                },
+                {
+                  "id": "f5f5743f-597c-4ab0-8a94-63cc1404d593",
+                  "title": "R-032-Registration input manipulated to alter what is stored",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "An attacker injects SQL or extra fields into the registration request, so the process stores altered or malicious account data",
+                  "mitigation": "Use parameterised queries only, never string-built SQL\nValidate every field on the server against a strict format, and accept only the expected fields (name, email, password)\nSet sensitive fields such as role and status on the server, never from the request\nKeep dependencies updated and scan them for known vulnerabilities, and review code changes\nUse a database account that can insert into the account table but not modify other tables",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 35,
+                  "score": "9.8"
+                },
+                {
+                  "id": "b36a840e-4a9e-45fe-910c-baa12182f9a8",
+                  "title": "R-033-No record of who registered an account, when and from where",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Without registration logs, a student or attacker can deny creating an account and the school cannot prove who did it",
+                  "mitigation": "Log each registration with timestamp, email, source IP address, user agent and the verification outcome, excluding the password\nSend a confirmation email to the registered address after sign-up\nKeep logs in a separate, append-only or central store that the process cannot change\nSynchronise server clocks and set a log retention period",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 36,
+                  "score": "4.3"
+                },
+                {
+                  "id": "929ff330-5c7b-43e3-b64f-f84b0d9bb0ff",
+                  "title": "R-034-Registration process reveals account existence, passwords or internal details",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "The registration process reveals which emails have accounts, or leaks passwords and internal details through errors and logs",
+                  "mitigation": "Respond identically whether or not the email already exists (for example “check your email to continue”), and keep response times similar\nReturn generic errors and keep stack traces out of responses\nKeep passwords and request bodies out of logs, crash dumps and monitoring\nHash the password immediately with Argon2id or bcrypt and clear it from memory\nPut only a link in verification emails, with no personal details",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 37,
+                  "score": "5.3"
+                },
+                {
+                  "id": "ae6821f2-e09a-41e9-9288-d4048af4e7a5",
+                  "title": "R-035-Registration process overwhelmed by fake or costly requests",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "An attacker floods the public registration process with fake or costly requests, exhausting CPU, email and database resources so genuine students cannot register.",
+                  "mitigation": "Rate-limit registrations per IP address and per email domain, and add a CAPTCHA\nLimit request size, field lengths and connection time, and limit concurrent password-hashing work\nLimit verification emails per address and per hour, and delete unverified accounts after a set time\nUse a CDN, WAF or DDoS protection, and queue email and database writes\nMonitor registration rates and alert on spikes, and isolate registration resources from login and profile viewing",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 38,
+                  "score": "7.5"
+                },
+                {
+                  "id": "152c9fd2-657b-41d5-b39f-a5839f7a1c49",
+                  "title": "R-036-Registration claims another student’s record or gains excess rights",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Elevation of privilege",
+                  "description": "An attacker registers against another student’s ID or sets extra rights in the request, gaining access to a record or permissions they should not have.",
+                  "mitigation": "Link a new account to an academic profile only after verifying ownership (for example an enrolment code or a verified school email)\nAssign roles and permissions on the server, with students always receiving the lowest default role\nGive the process a database account limited to inserting into the account table\nReject any request fields that attempt to set roles, IDs or status\nTest the registration flow for access-control flaws, and log attempts to claim existing records",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 39,
+                  "score": "9.8"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 3,
+                "tampering": 3,
+                "repudiation": 2,
+                "informationDisclosure": 2,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 2
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 440,
+              "y": 350
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "View Student Profile"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f11a96d2-2e90-4ea8-b479-840b624d9906"
+                },
+                {
+                  "group": "right",
+                  "id": "3017dc5d-e5d0-4f5f-b8d0-c1b564514204"
+                },
+                {
+                  "group": "bottom",
+                  "id": "08a82e5e-bf8a-491e-9e12-8d9e610d7a1f"
+                },
+                {
+                  "group": "left",
+                  "id": "096a893d-93f3-4f22-93b6-7241f5bbca7c"
+                }
+              ]
+            },
+            "id": "46d973ab-118e-4651-81de-4bd3a4e942d0",
+            "data": {
+              "type": "tm.Process",
+              "name": "View Student Profile",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "2074cd06-81a9-46bd-a765-00d2bbf59363",
+                  "title": "R-043-Forged or injected session lets an attacker act as another student",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Spoofing",
+                  "description": "This process trusts the session on every request to decide whose profile to show. If session identifiers are guessable, can be chosen by the client, or are not replaced at login, an attacker can present a valid-looking session and be treated as a specific student. A stolen token (from XSS, a shared school computer or interception) does the same",
+                  "mitigation": "Generate long, random session IDs on the server, and issue a new one at login\nUse Secure, HttpOnly, SameSite cookies with idle and absolute timeouts\nRevoke sessions on logout and password change\nAlert when one session appears from two IP addresses or devices",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 46,
+                  "score": "9.8"
+                },
+                {
+                  "id": "e4c317f0-0b8a-4c23-9af4-e65bc952bb00",
+                  "title": "R-044-SQL injection through the student ID in the profile request",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "The process builds its database lookup from the student ID in the request. If that value is concatenated into the SQL, an attacker can alter the query to read other records, change data or bypass the ownership filter. The browser fully controls the request, so every parameter must be treated as hostile.",
+                  "mitigation": "Parameterised queries only, never string-built SQL\nValidate the ID as an expected format, and take it from the session where possible\nA read-only database account limited to the profile tables\nAlert on SQL metacharacters in profile requests",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 47,
+                  "score": "9.8"
+                },
+                {
+                  "id": "b2c7b3ae-65c1-4417-800b-7f168ed29c3c",
+                  "title": "R-045 - Profile views not logged, so improper access cannot be traced",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "If the process does not log each profile view with a timestamp, the signed-in account, the profile requested, the source IP and the session, nobody can prove who looked at which record. A student or an attacker using their session can deny it, and the school cannot investigate a suspected leak of academic data.",
+                  "mitigation": "Log every profile access with time, account, target profile, IP address and session ID\nSend logs to a separate, append-only store that this process cannot edit\nLog attempts that fail the ownership check, as these point to probing\nSynchronise clocks and set a retention period",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 48,
+                  "score": "4.3"
+                },
+                {
+                  "id": "c1611d1e-aa2b-487a-b369-b3c0537bae2b",
+                  "title": "R-046-Profile response contains more data than the page needs",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "If the process returns the whole database record instead of selected fields, the response can carry the password hash, internal IDs, email addresses or fields about other people. The browser, proxies and logs then hold data the student should never receive, and an attacker who obtains one response gains material for cracking hashes or targeting accounts.",
+                  "mitigation": "Return only the fields the page displays, using a response model rather than the raw record\nNever include password hashes or internal identifiers\nSend Cache-Control: no-store, and keep profile data out of logs\nUse generic errors with no stack traces",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 49,
+                  "score": "6.5"
+                },
+                {
+                  "id": "9ee00eba-9a82-45dc-9f50-ad1653eeaf5e",
+                  "title": "R-047-Expensive profile requests exhaust the process and database",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Each profile view triggers a database query and builds a response. An attacker with a valid account or a stolen session can send many requests, or ones that trigger costly lookups, using up CPU, connections and bandwidth. Genuine students then see timeouts, and because the database is shared, Login and Registration slow down too.",
+                  "mitigation": "Rate-limit per session and per IP, and set request timeouts\nAdd indexes, query time limits and connection pool limits\nCap response size and cache profile data briefly where safe\nAlert on spikes in profile requests and query load",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 50,
+                  "score": "6.5"
+                },
+                {
+                  "id": "2386e03b-9d6d-4f75-abe8-7b677bca7b3c",
+                  "title": "R-048 - Student reads another student’s profile by changing the ID",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "After login, the process must ensure a student sees only their own profile. If it uses a student ID from the request without checking it against the signed-in account, an authenticated student can change the ID and retrieve another student’s academic profile. Anyone with a valid account can try this.",
+                  "mitigation": "Take the student ID from the server-side session, never from the request\nRun an ownership check on every profile query, and filter by the student’s ID in the SQL itself\nUse unguessable identifiers\nAdd automated access-control tests, and alert on mismatches",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 51,
+                  "score": "6.5"
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 3,
+                "tampering": 4,
+                "repudiation": 3,
+                "informationDisclosure": 3,
+                "denialOfService": 4,
+                "elevationOfPrivilege": 3
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 770,
+              "y": 170
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "\tStudent Database"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "1e2b5418-8e6e-4029-99a8-7834de46d386"
+                },
+                {
+                  "group": "right",
+                  "id": "78cfa463-74ff-4f5d-a9ae-2aa82791d653"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f69eb635-a0df-43f8-8939-11618981007d"
+                },
+                {
+                  "group": "left",
+                  "id": "2e31bfcd-b924-48f5-a7ab-aab616124dfe"
+                }
+              ]
+            },
+            "id": "e4e31bef-51ab-4b88-8ce5-cac6e98a1ba9",
+            "data": {
+              "type": "tm.Store",
+              "name": "\tStudent Database",
+              "description": "account records, password hashes, academic profiles",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "2a44bdca-d030-4698-994f-815edf0a77a4",
+                  "title": "R-027-Account records, hashes or profiles modified without authorisation",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "An attacker with injected SQL, stolen credentials or internal access modifies hashes, accounts or academic records in the database, and every process then trusts the altered data.\nThe database trusts whatever the backend writes to it. An attacker who gets access can change stored data directly. Routes include SQL injection in any of the three processes, stolen or over-privileged database credentials, an exploited database server vulnerability, or access from a compromised host on the internal network. They could replace a password hash to take over an account, alter academic results, create a backdoor account, or delete records. Because every process reads from the same store, tampered data is then treated as genuine everywhere, and the change may go unnoticed.",
+                  "mitigation": "Give each process its own least-privilege database account (Registration insert only, Login and View Profile read only, no schema changes)\nUse parameterised queries only, and keep the database in a private subnet reachable only from the backend host\nKeep credentials in a secrets manager and rotate them regularly\nPatch and harden the database server, and disable unused features and default accounts\nAdd integrity controls: constraints, change auditing, and alerts on updates to hashes or grades\nTake regular, tested backups so tampered or deleted data can be restored",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 30,
+                  "score": "9.8"
+                },
+                {
+                  "id": "9c1e0ee1-9240-4f18-ab01-ed8aced295a3",
+                  "title": "R-028-No reliable record of who changed or read database records",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "If the database does not keep its own audit log, there is no trustworthy record of who read, created, changed or deleted records. When all three processes connect through one shared application account, the database cannot tell which process or person caused an action. An administrator, a developer or an attacker could change a student’s grades or hash and later deny it, and the school could not show who did it, when, or from where. If logs are kept on the same server and can be edited or deleted by the same people who administer the database, they cannot be trusted as evidence.",
+                  "mitigation": "Enable database audit logging for logins, privilege changes, schema changes, and writes to accounts, hashes and profiles\nUse separate database accounts per process and per administrator, never a shared account\nSend audit logs to a separate, append-only or centralised log store that database administrators cannot modify\nRecord timestamp, account, source IP and the statement or record affected, and synchronise server clocks\nDefine a log retention period and review the logs regularly",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 31,
+                  "score": "4.3"
+                },
+                {
+                  "id": "e1dc26a1-abc4-43cb-b994-97c4de957a8a",
+                  "title": "R-029-Unauthorised access to password hashes and academic profiles",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "The database is the most valuable target in the system, because it holds every student’s email, password hash and academic profile in one place. An attacker can reach it through SQL injection, stolen database credentials, a database server vulnerability, a misconfigured firewall that exposes it to the network, or a compromised backend host. Backups, test copies, exports and database logs that are less protected than the live database offer more routes. Stolen password hashes can be cracked offline, particularly if a fast or unsalted algorithm is used, and the recovered passwords are often reused on other sites. This is the data-at-rest side of Information disclosure.",
+                  "mitigation": "Keep the database in a private subnet where a firewall allows only the backend host, and require TLS for connections\nHash passwords with a slow, salted algorithm (Argon2id or bcrypt)\nEncrypt the database and its backups at rest, and manage the keys separately\nUse least-privilege accounts, and keep credentials in a secrets manager\nKeep real student data out of test and development copies (use masked data), and restrict who can export data\nEnable audit logging and alert on unusual reads, such as bulk queries across many accounts",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 32,
+                  "score": "9.8"
+                },
+                {
+                  "id": "b57bf540-f6f8-4787-a97b-303b47df0636",
+                  "title": "R-030-Database overload, exhaustion or failure makes the whole portal unavailable",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Registration, Login and View Profile all depend on this single database, so it is a single point of failure. Floods at any of the three processes turn into a flood of queries or writes, exhausting connections, CPU, memory and disk space. Expensive queries, missing indexes, and a table filled with fake accounts (see the F1 and F2 threats) make it worse. Other causes are a full disk, a failed or corrupted database, an expired certificate, a bad configuration change, or ransomware or deliberate deletion. With the database down, no student can register, sign in or view a profile, and recovery depends on having working backups",
+                  "mitigation": "Use connection pooling and limits, query timeouts, indexes, and storage quotas with alerts before disks fill\nRate-limit requests upstream so floods do not reach the database\nUse replication and failover, and run regular, tested backups stored separately from the database server\nMonitor connections, query times, disk space and certificate expiry, and alert on spikes\nApply change control for database configuration and schema updates\nDocument and rehearse a recovery plan with target recovery times",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 33,
+                  "score": "4.3"
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 6,
+                "repudiation": 7,
+                "informationDisclosure": 8,
+                "denialOfService": 5
+              }
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F10: Students profile Information",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/TLS",
+              "threats": [
+                {
+                  "id": "36be7f44-01c6-412c-89e5-0885926de878",
+                  "title": "R-015-Profile response altered in transit or carrying injected content",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "F10 returns the academic profile to the browser over the public internet. An attacker could alter the response in transit if HTTPS is missing, downgraded (TLS stripping) or intercepted with a fake certificate, changing what the student sees (for example grades or personal details) or inserting malicious content. The response can also be tampered with at its source: if profile fields stored in the database contain malicious scripts (stored cross-site scripting) and the page displays them without encoding, the script runs in the student’s browser and can change the page or act as that student.",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect HTTP to HTTPS, and enable HSTS\nEncode all profile data on output, and validate and sanitise it on input\nUse a Content Security Policy to block unauthorised scripts\nSet X-Content-Type-Options: nosniff and return the correct content types\nAdd integrity protection for any scripts or resources the page loads from elsewhere",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": "5.4"
+                },
+                {
+                  "id": "dd413375-8a17-4893-ad64-d00e79cbfd34",
+                  "title": "R-016-Academic profile exposed in transit, in caches or through excess data",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "An attacker on the network, a shared-computer cache, logs or an over-broad response exposes the student’s academic profile or extra data such as hashes and internal IDs.",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect HTTP to HTTPS, and enable HSTS\nReturn only the fields the page needs, using a response model instead of the raw database record, and never include password hashes or internal IDs\nSend Cache-Control: no-store on profile responses and exclude profile data from logs\nUse generic error messages without stack traces or internal details\nEnforce the ownership check on the server before building the response\nProvide a sign-out option and short session timeouts for shared computers",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": "6.5"
+                },
+                {
+                  "id": "e5a7f5e7-b5ff-4f0f-84f9-6c6147d7c961",
+                  "title": "R-017-Profile request flooding or oversized responses degrade the service",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Every profile request makes the View Student Profile process query the database and build a response. An attacker with a valid account or a stolen session can send large numbers of profile requests, or requests that trigger expensive lookups and large responses, using up server CPU, bandwidth and database connections. Slow clients that read the response very slowly can hold connections open and exhaust the worker pool. Genuine students then see timeouts or errors when they try to view their profiles, and the shared database slows for Login too.",
+                  "mitigation": "Rate-limit profile requests per session and per IP address\nLimit response size and paginate large profile data, with connection and send timeouts\nCache profile data where appropriate to reduce database load\nUse a CDN, WAF or DDoS protection, and enable compression carefully\nMonitor request rates, response times and database load, and alert on spikes\nIsolate profile-viewing resources from login and registration where possible",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": "6.5"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 6,
+                "informationDisclosure": 7,
+                "denialOfService": 5
+              }
+            },
+            "labels": [
+              "F10: Students profile Information"
+            ],
+            "id": "12a1a46e-756a-46fb-8035-2241d42f3260",
+            "source": {
+              "cell": "5ae8a044-8911-4efd-b0b2-41f41ac6e8c8",
+              "port": "5eeb3642-032b-438b-aec0-4ea56dd93b5a"
+            },
+            "target": {
+              "cell": "46d973ab-118e-4651-81de-4bd3a4e942d0",
+              "port": "f11a96d2-2e90-4ea8-b479-840b624d9906"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": " F1: Registration Details",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/TLS",
+              "threats": [
+                {
+                  "id": "546f932d-6993-47cf-b0ed-2283a1be475f",
+                  "title": "R-003 : Registration details altered in transit or manipulated before submission",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "An attacker or user alters registration details in transit (TLS downgrade or interception) or modifies the request in the browser, so the server creates an account with manipulated data.",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect all HTTP to HTTPS, and enable HSTS so browsers refuse downgrades\nUse valid, correctly configured certificates\nValidate every field on the server, not only in the browser, and accept only the expected fields (name, email, password), ignoring any others to prevent mass assignment\nUse CSRF tokens on the registration form\nVerify the email address before activating the account\nUse parameterised queries when the data reaches the database (see the SQL injection threat)",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": "9.8"
+                },
+                {
+                  "id": "22d59c2f-bc82-4517-ab06-320ae9e94950",
+                  "title": "R-004 : Interception or leakage of registration details (name, email, password)",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "An attacker on the network, or a logging or caching mistake, exposes the student’s name, email and password sent over F1, risking account takeover and password reuse elsewhere.",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect all HTTP to HTTPS, enable HSTS, and use valid certificates\nNever place the password or other personal details in URLs or query strings\nExclude request bodies and passwords from application, web server and proxy logs\nSet autocomplete=\"new-password\" on the password field and send Cache-Control: no-store on registration pages\nReturn generic error messages that do not echo submitted data\nAvoid third-party scripts on the registration page, or restrict them with a Content Security Policy\nHash passwords on arrival with Argon2id or bcrypt, never store or log them in plain text",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": "9.8"
+                },
+                {
+                  "id": "79300e62-0443-4a6a-b529-447ff50cebfd",
+                  "title": "R-005:Flooding of the registration endpoint with fake or oversized requests",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "An attacker floods the public registration endpoint with fake or oversized requests, exhausting server and database resources and blocking genuine students from registering.",
+                  "mitigation": "Rate-limit registrations per IP address and per email domain, and add a CAPTCHA or similar bot check\nSet maximum request body size, field lengths and connection timeouts\nPut a CDN, WAF or DDoS protection service in front of the portal\nRequire email verification before activating an account, remove unverified accounts after a set time, and limit the number of verification emails sent per address\nQueue email sending and database writes so spikes do not block other processes\nMonitor registration rates and alert on sudden spikes\nIsolate registration resources (separate worker or connection pool) from login and profile viewing",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": "7.5"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 4,
+                "informationDisclosure": 6,
+                "denialOfService": 3
+              }
+            },
+            "labels": [
+              " F1: Registration Details"
+            ],
+            "id": "779f699e-9465-4f4b-8893-4f93363d5dcd",
+            "source": {
+              "cell": "5ae8a044-8911-4efd-b0b2-41f41ac6e8c8",
+              "port": "5eeb3642-032b-438b-aec0-4ea56dd93b5a"
+            },
+            "target": {
+              "cell": "262b74e5-1afd-4879-8b33-c133fb3ffdb9",
+              "port": "096a893d-93f3-4f22-93b6-7241f5bbca7c"
+            },
+            "vertices": [
+              {
+                "x": 270,
+                "y": 130
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F6: Authentication Result/session",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "afba1886-eab6-4726-b04e-ef1e1db976f3",
+                  "title": "R-009 Session token or authentication result altered in transit or in the browser",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker alters the login response in transit, or edits the predictable or unsigned session cookie in the browser, to impersonate a student or bypass authentication",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect HTTP to HTTPS, and enable HSTS\nIssue long, random, unpredictable session IDs generated server-side, or tokens that are cryptographically signed (and verified on every request) and carry no sensitive data\nSet cookies with Secure, HttpOnly and SameSite attributes\nGenerate a new session ID after login and invalidate it on logout, to prevent fixation\nMake all authentication and authorisation decisions on the server on every request, never trust browser-side checks\nUse short session lifetimes and idle timeouts, and bind sessions to server-side state so they can be revoked",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": "8.8"
+                },
+                {
+                  "id": "8876041f-6d16-4c47-b286-6d28503946d0",
+                  "title": "R-010 Session token or login response details exposed to an attacker",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "An attacker steals the session token (through interception, XSS, URLs or shared computers) or reads excess data in the login response, and uses it to access a student’s account.\n\n",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect HTTP to HTTPS, and enable HSTS\nSet session cookies with Secure, HttpOnly and SameSite attributes, so scripts cannot read them and they are not sent over HTTP\nNever put session tokens in URLs or query strings\nReturn only what the browser needs (result and session), never password hashes, internal IDs or detailed error text\nUse a Content Security Policy and output encoding to reduce XSS, and avoid unnecessary third-party scripts\nSend Cache-Control: no-store on authenticated responses, and set a Referrer-Policy header\nUse short session lifetimes, idle timeouts, a visible sign-out option, and server-side revocation of sessions",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": "6.5"
+                },
+                {
+                  "id": "affe0118-f165-412a-bd62-9921df40de34",
+                  "title": "R-011- Session store exhaustion or response disruption stops students receiving a valid session",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "An attacker floods login requests or deliberately triggers lockouts, exhausting the session store and server resources so genuine students never receive a valid session",
+                  "mitigation": "Create a session only after a successful login, and keep any pre-login state small and short-lived\nSet limits on the number of sessions per account, with expiry and idle timeouts, and clean up expired sessions regularly\nRate-limit login requests per IP address and per account, and add a CAPTCHA after repeated failures\nUse temporary lockouts with automatic expiry rather than permanent ones, so attackers cannot keep students locked out\nUse a CDN, WAF or DDoS protection in front of the portal, and set connection and request timeouts\nMake the session store resilient (replication or failover) and monitor its capacity, and alert on spikes in session creation or login errors\nKeep login and session resources separate from registration and profile viewing where possible",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": "7.5"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 4,
+                "informationDisclosure": 6,
+                "denialOfService": 3
+              }
+            },
+            "labels": [
+              "F6: Authentication Result/session"
+            ],
+            "id": "a6d21350-3636-43b1-8c8e-3b76edf15dc0",
+            "source": {
+              "cell": "5ae8a044-8911-4efd-b0b2-41f41ac6e8c8",
+              "port": "5eeb3642-032b-438b-aec0-4ea56dd93b5a"
+            },
+            "target": {
+              "cell": "d497fef9-acee-4502-b00a-b1eeced4e0a5",
+              "port": "096a893d-93f3-4f22-93b6-7241f5bbca7c"
+            },
+            "vertices": [
+              {
+                "x": 305,
+                "y": 180
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F3: Login Credentials",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/TLS",
+              "threats": [
+                {
+                  "id": "75954ba8-0061-48f8-b784-65e245e86129",
+                  "title": "R-006-Login request altered in transit or manipulated before submission",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "F3 carries the student’s email and password from the browser to the Student Login process over the public internet. It can be altered in transit if HTTPS is missing, downgraded or intercepted, and the browser side is under the user’s control, so an attacker can edit it with developer tools or a proxy (injecting SQL into the email or password field, adding unexpected parameters, or replaying a captured request).",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect HTTP to HTTPS, and enable HSTS\nUse parameterised queries for the credential lookup, never string-built SQL\nValidate and length-limit the email and password fields on the server, and ignore any unexpected parameters\nUse CSRF tokens and SameSite cookies on the login form\nUse short-lived, single-use session tokens, and issue a new session ID after login to prevent fixation\nLog failed and malformed login attempts and alert on injection patterns",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": "9.8"
+                },
+                {
+                  "id": "bf746493-cb94-4055-8699-ffb6150d3881",
+                  "title": "R-007: Interception or leakage of login credentials and account information",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "An attacker on the network, or a logging, caching or error-message weakness, exposes the student’s login credentials or reveals which emails have accounts, enabling account takeover",
+                  "mitigation": "Enforce HTTPS with TLS 1.2 or higher, redirect HTTP to HTTPS, enable HSTS, and use valid certificates\nSubmit login credentials only in a POST body, never in the URL or query string\nExclude passwords and request bodies from application, web server and proxy logs\nReturn one generic error message for any failed login (“email or password is incorrect”) and keep response times consistent\nSet Cache-Control: no-store on login pages, and use a “Remember me” option only with care on shared computers\nAvoid third-party scripts on the login page, or restrict them with a Content Security Policy\nOffer a “sign out” option and short session timeouts for shared school computers",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": "9.8"
+                },
+                {
+                  "id": "dad34e81-79cc-4391-b538-2fc1f37ae7c6",
+                  "title": "R-008 : Login flooding and deliberate account lockouts block students from signing in",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "An attacker floods the public login endpoint, or deliberately triggers account lockouts, exhausting server resources and preventing genuine students from signing in",
+                  "mitigation": "Rate-limit login attempts per IP address and per account, and add a CAPTCHA or bot check after repeated failures\nUse temporary lockouts with automatic expiry or progressive delays instead of permanent lockouts, and send the student an unlock email, so attackers cannot lock students out for long\nCap request size, field lengths and connection timeouts\nPut a CDN, WAF or DDoS protection service in front of the portal\nLimit how many password-hash checks can run at once, and queue excess requests so the server stays responsive\nIsolate login resources (separate worker or connection pool) from registration and profile viewing\nMonitor failed-login rates and alert on sudden spikes",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": "7.5"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 9,
+                "informationDisclosure": 7,
+                "denialOfService": 3
+              }
+            },
+            "labels": [
+              "F3: Login Credentials"
+            ],
+            "id": "a98e6818-de94-4e0c-8764-201a0b68ad68",
+            "source": {
+              "cell": "5ae8a044-8911-4efd-b0b2-41f41ac6e8c8",
+              "port": "49921cc8-b691-4ad3-aa13-3f61350e19ab"
+            },
+            "target": {
+              "cell": "d497fef9-acee-4502-b00a-b1eeced4e0a5",
+              "port": "096a893d-93f3-4f22-93b6-7241f5bbca7c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F2: New Account Record/Password hash",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "TBD",
+              "threats": [
+                {
+                  "id": "e85c5b08-fe1a-4c79-a937-c961462733fb",
+                  "title": "R-018 - Account record or password hash altered in transit or by injection",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker on the internal network, or through SQL injection, alters the new account record or password hash being written to the database, enabling account takeover or a backdoor account",
+                  "mitigation": "Require TLS with certificate verification on the database connection, and authenticate the backend to the database\nUse parameterised queries or an ORM only, never string-built SQL\nGive the registration process a database account that can only insert into the account table, with no update, delete or schema rights\nAdd unique constraints and validation rules in the database (for example one account per email)\nRestrict network access so only the backend host can reach the database\nLog database changes and alert on unexpected updates to existing accounts or hashes",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": "7.4"
+                },
+                {
+                  "id": "a834d72c-34b0-464f-9a71-7670f262418c",
+                  "title": "R-019 - Unprotected database connection exposes password hashes and account data",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The database connection protocol is TBD. If unencrypted or reachable beyond the backend, an attacker can sniff or read password hashes and account data.",
+                  "mitigation": "Require TLS on the database connection with certificate verification\nPlace the database in a private subnet where a firewall allows only the backend host\nHash passwords with a slow, salted algorithm (Argon2id or bcrypt) so leaked hashes are hard to crack\nKeep database credentials in a secrets manager, not in code or configuration files\nEnable encryption at rest, encrypt backups, and keep passwords and hashes out of query logs\nEnable database audit logging and alert on unusual reads",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": "7.4"
+                },
+                {
+                  "id": "63601048-7a83-424f-a49d-0bbfd6261491",
+                  "title": "R-020-Database write flood or failure blocks new registrations",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "A flood of registration writes, or a database failure, exhausts database resources and blocks new registrations, and may slow login and profile viewing.",
+                  "mitigation": "Rate-limit registrations and add a CAPTCHA before data reaches the database\nUse connection pooling with limits, query timeouts and a queue for registration writes\nRequire email verification and delete unverified accounts after a set time, so fake accounts do not accumulate\nSet storage quotas and monitor disk, connections and write rates, with alerts on spikes\nUse database replication or failover, and handle connection errors with limited retries and backoff\nMonitor certificate expiry for the database connection",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": "4.3"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 6,
+                "informationDisclosure": 4,
+                "denialOfService": 3
+              }
+            },
+            "labels": [
+              "F2: New Account Record/Password hash"
+            ],
+            "id": "4f07c3e2-1264-4fb0-a4d5-00f23831de20",
+            "source": {
+              "cell": "262b74e5-1afd-4879-8b33-c133fb3ffdb9",
+              "port": "3017dc5d-e5d0-4f5f-b8d0-c1b564514204"
+            },
+            "target": {
+              "cell": "e4e31bef-51ab-4b88-8ce5-cac6e98a1ba9",
+              "port": "2e31bfcd-b924-48f5-a7ab-aab616124dfe"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F4/F5: Password Lookup/Verification",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "TBD",
+              "threats": [
+                {
+                  "id": "34249553-9387-48e0-b9be-bfa99665cac6",
+                  "title": "R-021-Credential lookup or verification data altered in transit or by injection",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker on the internal network, or through SQL injection, alters the credential lookup or the returned hash, so the login check passes for an account they do not own.",
+                  "mitigation": "Require TLS with certificate verification on the database connection, and authenticate the backend to the database\nUse parameterised queries only, never string-built SQL\nGive the Login process a read-only database account limited to the credential columns it needs\nCompare the password against the hash inside the application, and treat unexpected results (multiple rows, malformed hash) as a failed login\nRestrict network access so only the backend host can reach the database\nLog failed lookups and alert on injection patterns",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": "7.4"
+                },
+                {
+                  "id": "977f7d7d-e78e-44b5-acf5-cfa2a529f5d7",
+                  "title": "R-022-Password hashes and account data exposed on the lookup connection",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The lookup connection carries password hashes and its protocol is TBD, so an attacker on the internal network can sniff or read hashes and crack them offline.",
+                  "mitigation": "Require TLS on the database connection with certificate verification\nKeep the database in a private subnet where a firewall allows only the backend host\nReturn only the hash and the fields needed to verify the login\nUse a slow, salted hash (Argon2id or bcrypt) so leaked hashes are hard to crack\nKeep emails and hashes out of query logs and error messages\nEnable encryption at rest and database audit logging, and alert on unusual reads",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": "7.4"
+                },
+                {
+                  "id": "73d69f6c-ef60-4e1e-9cf7-b1a04a075d84",
+                  "title": "R-023-Login-driven query flood or database failure blocks all sign-ins",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "A login flood becomes a query flood, or the database fails, exhausting resources so no student can sign in.",
+                  "mitigation": "Rate-limit logins and add a CAPTCHA before requests reach the database\nUse connection pooling with limits, query timeouts and an index on the email column\nCache non-sensitive lookup results briefly where safe, and use limited retries with backoff\nUse database replication or failover, and monitor connections, query times and certificate expiry\nAlert on spikes in failed logins and query load\nIsolate login queries from registration and profile queries where possible",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": "4.3"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 4,
+                "informationDisclosure": 4,
+                "denialOfService": 4
+              }
+            },
+            "labels": [
+              "F4/F5: Password Lookup/Verification"
+            ],
+            "id": "442f6174-9920-47ac-8c6b-2ae1ebb8de26",
+            "source": {
+              "cell": "d497fef9-acee-4502-b00a-b1eeced4e0a5",
+              "port": "3017dc5d-e5d0-4f5f-b8d0-c1b564514204"
+            },
+            "target": {
+              "cell": "e4e31bef-51ab-4b88-8ce5-cac6e98a1ba9",
+              "port": "2e31bfcd-b924-48f5-a7ab-aab616124dfe"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F8/F9: Authorized Profile lookup/Profile Data",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "TBD",
+              "threats": [
+                {
+                  "id": "2c636494-7fff-4999-98d4-4f25b394bc44",
+                  "title": "R-024-Profile lookup or returned profile data altered in transit or by injection",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "An attacker on the internal network, or through SQL injection, alters the profile query or the returned data, so a student sees or retrieves wrong or unauthorized academic information.",
+                  "mitigation": "Require TLS with certificate verification on the database connection, and authenticate the backend to the database\nUse parameterised queries only, never string-built SQL\nGive the View Profile process a read-only database account limited to the profile tables, with no insert, update or delete rights\nTake the student ID from the server-side session, not from the request\nRestrict network access so only the backend host can reach the database\nLog unexpected query patterns and alert on them",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": "7.4"
+                },
+                {
+                  "id": "ea1c1d70-6c0c-40de-b24b-b5cd384ce8d4",
+                  "title": "R-025-Academic profiles exposed on the profile lookup connection",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "The profile lookup connection carries academic records and its protocol is TBD, so an attacker on the internal network can sniff or read profiles, or over-broad queries expose other students’ data.",
+                  "mitigation": "Require TLS on the database connection with certificate verification\nKeep the database in a private subnet where a firewall allows only the backend host\nQuery only the columns needed, and filter by the student’s ID in the SQL itself, not afterwards in code\nKeep profile data out of logs and error messages\nEnable encryption at rest and encrypted backups, and enable database audit logging\nAlert on unusual reads, such as a process requesting many different student IDs",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": "7.4"
+                },
+                {
+                  "id": "499a0118-5c0e-4f04-8ca9-c787f3ce5149",
+                  "title": "R-026-Profile query flood or database failure blocks profile viewing",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "A flood of profile queries, or a database failure, exhausts database resources so students cannot view their profiles.",
+                  "mitigation": "Rate-limit profile requests per session and per IP address\nUse connection pooling with limits, query timeouts and indexes on the student ID\nCache profile data briefly where appropriate to reduce database load\nUse database replication or failover, and monitor connections, query times and certificate expiry\nAlert on spikes in profile requests and query load\nIsolate profile queries from login and registration queries where possible",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 29,
+                  "score": "4.3"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 3,
+                "informationDisclosure": 4,
+                "denialOfService": 3
+              }
+            },
+            "labels": [
+              "F8/F9: Authorized Profile lookup/Profile Data"
+            ],
+            "id": "78dce05c-4a84-4594-a807-0cfa9b1da227",
+            "source": {
+              "cell": "46d973ab-118e-4651-81de-4bd3a4e942d0",
+              "port": "3017dc5d-e5d0-4f5f-b8d0-c1b564514204"
+            },
+            "target": {
+              "cell": "e4e31bef-51ab-4b88-8ce5-cac6e98a1ba9",
+              "port": "f69eb635-a0df-43f8-8939-11618981007d"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F7: Authenticated Profile request",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/TLS",
+              "threats": [
+                {
+                  "id": "792f69c5-2033-4104-9270-9c0689e0567d",
+                  "title": "R-012-Profile request parameters altered in transit or in the browser",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "The browser is fully under the user’s control, so an attacker can edit the F7 request with developer tools or a proxy (changing parameters, headers or the student ID) or alter it in transit if TLS is missing or downgraded. Injection payloads in parameters could also reach the database.",
+                  "mitigation": "HTTPS with TLS 1.2 or higher and HSTS; server-side validation that allows only expected parameters; parameterised queries; CSRF protection and SameSite cookies.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": "9.8"
+                },
+                {
+                  "id": "2eec2b56-8840-4de0-84dd-105a1135ac96",
+                  "title": "R-013-Session token and profile request exposed in transit or in logs",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "This stage carries the session token and identifies the profile being requested. An attacker on the network can read it if HTTPS is missing, downgraded or intercepted. The token or student ID can also leak if placed in the URL, where it appears in browser history, server logs and Referrer headers.",
+                  "mitigation": "HTTPS with TLS 1.2 or higher and HSTS; keep the token in a Secure, HttpOnly cookie and never in a URL; exclude tokens from logs; set a Referrer-Policy header.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": "6.5"
+                },
+                {
+                  "id": "55d7f311-649d-49b1-99ad-58f4710d56d9",
+                  "title": "R-014-Flood of profile requests exhausts the application or database",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "An attacker with a valid account, or a stolen session, can send large numbers of profile requests, or requests that trigger expensive database lookups, slowing View Student Profile and the shared database so other students cannot view their profiles",
+                  "mitigation": "Rate-limit per session and per IP; set timeouts and request size limits; cache profile data where appropriate; use a CDN or WAF; monitor request rates and alert on spikes.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": "6.5"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 5,
+                "informationDisclosure": 3,
+                "denialOfService": 4
+              }
+            },
+            "labels": [
+              "F7: Authenticated Profile request"
+            ],
+            "id": "8a1be226-124b-47af-a36d-cc7c3951cc76",
+            "source": {
+              "cell": "5ae8a044-8911-4efd-b0b2-41f41ac6e8c8",
+              "port": "e1f6ce2f-fe34-4d3f-910f-c34eb3b6c4f8"
+            },
+            "target": {
+              "cell": "46d973ab-118e-4651-81de-4bd3a4e942d0",
+              "port": "096a893d-93f3-4f22-93b6-7241f5bbca7c"
+            },
+            "vertices": [],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Trust Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Trust Boundary"
+            ],
+            "id": "347f18a5-efd7-468e-86b9-d23eb76b4b8e",
+            "source": {
+              "x": 660,
+              "y": 20
+            },
+            "target": {
+              "x": 670,
+              "y": 490
+            },
+            "vertices": [
+              {
+                "x": 660,
+                "y": 0
+              },
+              {
+                "x": 660,
+                "y": 250
+              },
+              {
+                "x": 660,
+                "y": 210
+              }
+            ]
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Trust Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "Trust Boundary"
+            ],
+            "id": "9186079c-5a62-4ef3-ad17-7c1b7d649bc7",
+            "source": {
+              "x": 390,
+              "y": 10
+            },
+            "target": {
+              "x": 370,
+              "y": 490
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Ali. S.",
+    "threatTop": 51
+  }
+}
