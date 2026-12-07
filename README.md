@@ -31,7 +31,7 @@ This repository documents a security assessment of a proposed **Student Login Po
 
 | Stage | What I did | Evidence |
 |---|---|---|
-| Model | Created DFD and labeled data flows / boundaries | [`threat-model/`](threat-model/) |
+| Model | Created DFD and labeled data flows / boundaries | [`threat-model/`](https://github.com/Nasir-CY/student-login-portal-threat-model/blob/main/Student%20Login%20Portal%20DFD%20D.pdf/) |
 | Threats | Identified threats using STRIDE | Threat Dragon report in `threat-model/` |
 | Risk | Scored each threat and recorded justification | [`risk-assessment/`](risk-assessment/) |
 | Controls | Mapped mitigations to applicable controls | [`control-mapping/`](control-mapping/) |
