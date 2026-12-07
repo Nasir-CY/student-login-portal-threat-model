@@ -33,9 +33,10 @@ This repository documents a security assessment of a proposed **Student Login Po
 |---|---|---|
 | Model | Created DFD and labeled data flows / boundaries | [`threat-model/`](https://github.com/Nasir-CY/student-login-portal-threat-model/blob/main/Student%20Login%20Portal%20DFD%20D.pdf/) |
 | Threats | Identified threats using STRIDE | [`STRIDE/`](https://github.com/Nasir-CY/student-login-portal-threat-model/blob/main/Student_Login_Portal_Threat_Summary%20(3).pdf/) |
-| Risk | Scored each threat and recorded justification | [`risk-assessment/`](risk-assessment/) |
-| Controls | Mapped mitigations to applicable controls | [`control-mapping/`](control-mapping/) |
-| Treatment | Assigned proposed actions, owners, and verification criteria | [`risk-treatment/`](risk-treatment/) |
+| Risk | Scored each threat and recorded justification | [`risk-assessment/`](https://github.com/Nasir-CY/student-login-portal-threat-model/blob/main/THREAT%20RISK%20REGISTER.xlsx/) |
+| Controls | Mapped mitigations to applicable controls | [`control-mapping/`](https://github.com/Nasir-CY/student-login-portal-threat-model/blob/main/CONTROL%20MAPPING.xlsx/) |
+| Treatment | Assigned proposed actions, owners, and verification criteria | [`risk-treatment/`](https://github.com/Nasir-CY/student-login-portal-threat-model/blob/main/RISK_TREATMENT.xlsx/) |
+| Process |Threat Model process presentation | [`Model-Process ppt/`](https://github.com/Nasir-CY/student-login-portal-threat-model/blob/main/Student_Portal_Threat_Model%20Presentation.pdf/) |
 
 ## Findings summary — complete after assessment
 
